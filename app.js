@@ -31,7 +31,7 @@ function home(){return `
 <div class="eyebrow">✦　SOUTHWEST UNIVERSITY　<span>／</span>　DOTA 2</div>
 <h1>西南大学不动的大图书馆</h1>
 <div class="slogan"><b>[SWU.]</b>　知识与避世的少女</div>
-<a class="primary" href="#members">${ic('book')} 成员档案 ${ic('arrow')}</a>
+<a class="primary" href="#members">${ic('book')} 成员档案 ${ic('arrow')}</a><a class="battleLink" href="#battles">${ic('swords')} 战绩中心</a>
 </div></div>
 <div class="wrap">
 <div class="stats">${stats.map(([k,l,v],i)=>`<div><i>${ic(k)}</i><div>${l}<b>${v}${i===1?'<sup>↑ 439</sup>':''}</b></div></div>`).join('')}</div>
@@ -44,20 +44,25 @@ function home(){return `
 <div class="reward">✦　+12,500 公会积分</div><p>需与至少 3 名公会成员组队</p></div>
 <div class="card">${title('flag','公会动态','log')}${news(2)}</div></div></div></div>`}
 function render(){
- const page=['members','log'].includes(location.hash.slice(1))?location.hash.slice(1):'home'
+ const page=['members','log','battles'].includes(location.hash.slice(1))?location.hash.slice(1):'home'
  $('dialog').close()
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page))
- $('main').innerHTML=page==='home'?home():`<div class="hero mini"><div class="wrap"><div class="eyebrow">✦　SWU.　 /　 DOTA 2</div><h1>${page==='log'?'公会动态':'成员档案'}</h1></div></div><div class="wrap sub card">${page==='log'?title('flag','2026 年 12 月')+news(4):title('users','成员名册')+'<p>公会共 13 人，已收录 9 人，其中 5 人有积分记录。点击成员查看分析。</p><div class="tools"><input type="search" placeholder="搜索成员昵称" aria-label="搜索成员昵称"><select aria-label="筛选成员"><option>全部成员</option><option>已收录积分</option><option>未收录积分</option></select></div><div id="rows"></div>'}</div>`
+ $('main').innerHTML=page==='home'?home():page==='battles'?battlePage():`<div class="hero mini"><div class="wrap"><div class="eyebrow">✦　SWU.　 /　 DOTA 2</div><h1>${page==='log'?'公会动态':'成员档案'}</h1></div></div><div class="wrap sub card">${page==='log'?title('flag','2026 年 12 月')+news(4):title('users','成员名册')+'<p>公会共 13 人，已收录 9 人，其中 5 人有积分记录。点击成员查看分析。</p><div class="tools"><input type="search" placeholder="搜索成员昵称" aria-label="搜索成员昵称"><select aria-label="筛选成员"><option>全部成员</option><option>已收录积分</option><option>未收录积分</option></select></div><div id="rows"></div>'}</div>`
  if(page==='members'){
  const filter=()=>$('#rows').innerHTML=roster.filter(([s,n])=>s.toLowerCase().includes($('input').value.trim().toLowerCase())&&[true,!!n,!n][$('select').selectedIndex]).map(row).join('')||'<p>没有符合条件的成员</p>'
  $('input').oninput=$('select').onchange=filter;filter()
  }
+ if(page==='battles'){drawList();syncAll()}
+ if(page==='members')document.querySelector('.sub p').innerHTML+=' <a class="link" href="#battles">查看近期战绩 →</a>'
  scrollTo(0,0)
 }
-function show(html){$('article').innerHTML=html;if(!$('dialog').open)$('dialog').showModal()}
-function profile(i){
+function show(html){
+ $('dialog').classList.remove('wide')
+ $('dialog').scrollTop=0
+ $('article').innerHTML=html;if(!$('dialog').open)$('dialog').showModal()}
+function contribution(i){
  const r=roster[i],n=r[1]
- show(`<div class="person">${avatar(r)}<div><small>SWU.　/　成员档案</small><h2>${r[0]}</h2></div></div>`+(n?`
+ show(`<div class="person">${avatar(r)}<div><small>SWU.　/　成员档案</small><h2>${r[0]}</h2></div></div><div class="tabs"><button onclick="profile(${i})">个人战绩</button><button class="selected">公会贡献</button></div>`+(n?`
  <div class="numbers"><div>公会排名<b>#${i+1}</b></div><div>公会积分<b>${fmt(n)}</b></div><div>前五积分占比<b>${(100*n/total).toFixed(1)}%</b></div></div>
  <p>${i?'距上一名 '+roster[i-1][0]+' 还差 '+fmt(roster[i-1][1]-n)+' 分。':'领先第二名 '+fmt(n-roster[1][1])+' 分。'}前五名平均积分为 ${fmt(total/5)}。</p>
  <h3>成员积分对比</h3><select aria-label="选择对比成员" onchange="compare(${i},this.value)">${roster.slice(0,5).map(([s],j)=>i===j?'':`<option value="${j}">${s}</option>`).join('')}</select><div id="compare"></div>`:'<p>已收录成员昵称和头像，本期积分及排名尚未收录。</p>')+'<small>数据来源　·　Dota 2 公会页面　2026.12.15 — 12.22</small>')

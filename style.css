@@ -45,3 +45,46 @@ dialog{width:min(92%,480px);padding:0;color:white}dialog::backdrop{background:#0
 @media(max-width:370px){.stats i,.period span{display:none}.stats>div{padding-left:7%}}
 @media(max-width:760px){.hero{background-position:80% 35%;background-size:cover,auto 90%;background-repeat:no-repeat;background-position:center,80% top;background-image:linear-gradient(0deg,#100d1b 10%,#110c20cf 38%,transparent 64%),url(hero.webp)}.mini{background-size:cover,cover}}
 
+@media(min-width:761px){nav{gap:clamp(18px,3vw,48px);white-space:nowrap}}
+@media(min-width:761px) and (max-width:1100px){.brand small{display:none}}
+.intro .primary,.battleLink{display:inline-flex;vertical-align:bottom}
+.battleLink{padding:13px 18px;border-radius:7px;border:1px solid #d0ac754d;color:var(--gold);background:#21182ccd;margin-left:12px;gap:10px;font-size:14px;align-items:center;height:46px}
+.battleLink:hover{border-color:var(--gold)}
+.link,.tabs button.selected,.modes button.selected{color:var(--violet)}
+#battleList{margin:20px 0}
+.battleRow,.identity,.form,.tabs,.modes,.sync,.combatStats,.heroRow,.game{display:flex;align-items:center}
+.battleRow{width:100%;gap:12px;border-top:1px solid #ffffff12;padding:15px 6px;text-align:left;color:var(--muted);font-size:13px}
+.battleRow:hover,.game:hover{background:#ac85ff10}
+.identity{width:26%;color:white;font-size:15px}
+.battleRow b,.combatStats b,.game small{display:block;margin-top:4px;color:#f2ecff;font-size:16px}
+.battleRow>span:not(:first-child){flex:1}
+.battleRow>small{margin-left:auto;width:125px;text-align:right}
+.green{color:#76dfbf!important}.red{color:#ff92a4}
+.form{gap:3px;margin-top:4px}.form i{font-style:normal;padding:3px;border-radius:3px;font-size:11px}.win{background:#26504b;color:#91ffe3}.loss{background:#572f46;color:#ffa4b4}
+dialog.wide{width:min(95%,800px);max-height:90dvh}
+.tabs,.sync,.modes{gap:16px;font-size:14px;margin:17px 0;color:var(--muted)}
+.tabs{border-bottom:1px solid var(--edge);gap:25px}.tabs button{padding:8px 0 12px}.tabs .selected{border-bottom:2px solid}
+.sync small{margin-left:auto}
+.modes{gap:6px}.modes button{padding:6px 13px;border-radius:5px}.modes .selected{background:#9f72ef29}
+.combatStats{padding:15px 20px;border-radius:10px;justify-content:space-between;background:#b48eff0d;color:var(--muted);font-size:13px}
+.combatStats b{font-size:21px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.radar{width:100%;height:223px;stroke:#504363;stroke-width:1}
+.radar text{fill:#dad1ec;stroke:none;font-size:12px;text-anchor:middle}
+.heroRow,.game{gap:12px;font-size:14px;min-height:43px}
+.heroRow small{margin-left:auto}.heroRow b{width:57px;text-align:right;color:var(--gold)}
+.heroRow img,.game img{width:51px;height:29px;border-radius:4px;object-fit:cover}
+details{color:var(--muted);font-size:13px;margin:16px 0}summary{cursor:pointer}
+.game{border-top:1px solid #ffffff12;padding:7px 4px}
+.game span{flex:1}.game small{color:var(--muted);font-size:12px;margin:0}.game>small:last-child{width:110px;text-align:right}
+@media(max-width:760px){
+nav{gap:4px}.battleLink{padding:8px 13px;height:40px}
+.battleRow{flex-wrap:wrap;gap:9px;font-size:11px}.battleRow .identity{width:100%;font-size:14px}.battleRow>small{width:auto;position:absolute;right:8%;margin-top:-48px}.battleRow b{font-size:13px}.battleRow>span:nth-child(4){flex:1.5}
+.duo{display:block}.combatStats{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;padding:13px}.combatStats b{font-size:17px}
+.wide article{padding:20px 13px}.sync{font-size:11px;gap:6px;flex-wrap:wrap}.sync small{font-size:10px}
+.game{font-size:12px;gap:6px;display:grid;grid-template-columns:13px 39px 1.1fr 1fr auto}.game img{width:39px;height:23px}.game>small:last-child{width:auto;grid-column:4/6;text-align:left;margin-top:-17px;font-size:10px}.game>span:nth-of-type(2),.game>small:first-of-type{align-self:start}.game small{font-size:10px}
+}
+@media(max-width:380px){.battleRow>small{display:none}.battleLink{margin-left:5px}.battleLink svg{display:none}.game img{display:none}.game{grid-template-columns:13px 0 1.1fr 1fr auto}.game span:first-of-type{grid-column:3}}
+.battleRow>small{width:145px}.game>small:last-child{width:118px}
+@media(max-width:760px){.battleRow>small{width:auto}.unbound .identity{width:auto;flex:1}.unbound>small{position:static;margin:0}.game>small:last-child{width:auto}.sync small{max-width:45%}}
+@media(max-width:380px){.game>small:last-child{font-size:9px}}
