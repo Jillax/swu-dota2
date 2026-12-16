@@ -82,7 +82,7 @@ const heroName=h=>heroNames[h]?.[0]||'英雄 #'+Number(h)
 const thumbnail=h=>heroNames[h]?`<img loading="lazy" alt="" src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/${heroNames[h][1]}.png" onerror="this.style.display='none'">`:''
 const form=ms=>'<div class="form">'+ms.slice(0,5).map(m=>`<i class="${won(m)?'win':'loss'}">${won(m)?'胜':'负'}</i>`).join('')+'</div>'
 function battlePage(){
- return `<div class="hero mini"><div class="wrap"><div class="eyebrow">✦　SWU.　 /　 OPENDOTA</div><h1>战绩中心</h1></div></div><div class="wrap sub card">${title('swords','成员近况')}<p>取每人最近 20 场公开匹配或天梯比赛，含加速模式。近五场从左至右由新到旧，点击成员查看详细战绩。</p><div id="battleList"></div><p>页面打开时自动检查更新，缓存 5 分钟。数据由 OpenDota 提供，收录可能延迟。账号根据昵称与同队记录匹配。</p></div>`
+ return `<div class="hero mini"><div class="wrap"><div class="eyebrow">✦　SWU.　 /　 OPENDOTA</div><h1>战绩中心</h1></div></div><div class="wrap sub card">${title('swords','成员近况')}<p>取每人最近 20 场公开匹配或天梯比赛，含加速模式。近五场从左至右由新到旧，点击成员查看详细战绩。</p><div id="battleList"></div><p>页面打开时自动检查更新，缓存 5 分钟。数据由 OpenDota 提供，收录可能延迟。已绑定的 11 个账号均于 2026 年 12 月 16 日通过 Valve 接口核对公会归属。</p></div>`
 }
 function drawList(){
  $('#battleList').innerHTML=roster.map((r,i)=>{
@@ -115,7 +115,7 @@ function drawPlayer(id){
  const last=box.querySelector('details')?.open
  const status=pending.has(id)?'同步中…':failures.has(id)?(data?'同步失败，显示缓存':'暂无公开记录或接口不可用'):data?'同步于 '+dateTime(data.at):empty.has(id)?'暂无公开比赛':'正在获取'
  box.innerHTML=`<div class="sync"><a class="link" href="https://www.opendota.com/players/${id}" target="_blank" rel="noopener">OpenDota ↗　${id}</a><small>${status}</small><button class="link" onclick="sync(${id},true)" ${pending.has(id)?'disabled':''}>刷新</button></div>
- <div class="modes">${[['all','全部'],['normal','非加速'],['turbo','加速']].map(([key,name])=>`<button class="${mode===key?'selected':''}" onclick="mode='${key}';drawPlayer(${id})">${name}</button>`).join('')}</div>`
+ <a class="proof" href="https://www.dota2.com/webapi/IDOTA2Guild/GetGuildPersonaInfo/v0001/?guild_id=1180119&amp;account_id=${id}" target="_blank" rel="noopener">✓　已核对公会归属　·　SWU. 1180119 ↗</a><div class="modes">${[['all','全部'],['normal','非加速'],['turbo','加速']].map(([key,name])=>`<button class="${mode===key?'selected':''}" onclick="mode='${key}';drawPlayer(${id})">${name}</button>`).join('')}</div>`
  if(!ms.length){box.innerHTML+=`<p>${data?'最近的公开比赛中没有该模式的记录。':'尚未取得可展示的比赛记录。'}</p>`;return}
  const s=statsFor(ms)
  box.innerHTML+=`<div class="combatStats"><div>近 ${s.n} 场胜率<b class="green">${s.rate}</b></div><div>胜 / 负<b>${s.w} / ${s.n-s.w}</b></div><div>KDA<b>${s.kda}</b></div><div>场均击杀 / 死亡 / 助攻<b>${s.avg}</b></div></div>

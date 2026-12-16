@@ -98,7 +98,7 @@ function home(){return `
 </div></div>
 <div class="wrap">
 <div class="stats">${stats.map(([k,l,v],i)=>`<div><i>${ic(k)}</i><div>${l}<b>${v}${i===1?'<sup>↑ 439</sup>':''}</b></div></div>`).join('')}</div>
-<div class="period">✦　公会周报　 ·　2026.12.15 — 12.22　 <span>游戏内数据快照</span></div>
+<div class="period">✦　公会周报　 ·　2026.12.15 — 12.22　 <a class="guildId" target="_blank" rel="noopener" href="https://www.dota2.com/webapi/IDOTA2Guild/GetGuildSummary/v0001/?guild_id=1180119">公会 ID 1180119 ↗</a></div>
 <div class="grid">
 <div class="card board">${title('trophy','贡献排行榜','members','全部成员')}
 <div class="labels"><span>排名</span>成员<b>公会积分</b></div>${roster.slice(0,5).map(row).join('')}</div>
@@ -110,7 +110,7 @@ function render(){
  const page=['members','log','battles'].includes(location.hash.slice(1))?location.hash.slice(1):'home'
  $('dialog').close()
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page))
- $('main').innerHTML=page==='home'?home():page==='battles'?battlePage():`<div class="hero mini"><div class="wrap"><div class="eyebrow">✦　SWU.　 /　 DOTA 2</div><h1>${page==='log'?'公会动态':'成员档案'}</h1></div></div><div class="wrap sub card">${page==='log'?title('flag','2026 年 12 月')+news(4):title('users','成员名册')+'<p>全员 13 人　·　总积分 45,500　·　按贡献排序。点击成员查看分析。</p><div class="tools"><input type="search" placeholder="搜索成员昵称" aria-label="搜索成员昵称"><select aria-label="筛选成员"><option>全部成员</option><option>已绑定账号</option><option>待绑定账号</option></select></div><div id="rows"></div>'}</div>`
+ $('main').innerHTML=page==='home'?home():page==='battles'?battlePage():`<div class="hero mini"><div class="wrap"><div class="eyebrow">✦　SWU.　 /　 DOTA 2</div><h1>${page==='log'?'公会动态':'成员档案'}</h1></div></div><div class="wrap sub card">${page==='log'?title('flag','2026 年 12 月')+news(4):title('users','成员名册')+'<p>全员 13 人　·　个人积分合计 45,500　·　按贡献排序。点击成员查看分析。</p><div class="tools"><input type="search" placeholder="搜索成员昵称" aria-label="搜索成员昵称"><select aria-label="筛选成员"><option>全部成员</option><option>已绑定账号</option><option>待绑定账号</option></select></div><div id="rows"></div>'}</div>`
  if(page==='members'){
  const filter=()=>$('#rows').innerHTML=roster.filter(([s,n],i)=>s.toLowerCase().includes($('input').value.trim().toLowerCase())&&[true,!!accounts[i],!accounts[i]][$('select').selectedIndex]).map(row).join('')||'<p>没有符合条件的成员</p>'
  $('input').oninput=$('select').onchange=filter;filter()
@@ -136,7 +136,7 @@ function compare(i,j){
  $('#compare').innerHTML=[i,j].map(k=>`<div class="goal">${roster[k][0]}<b>${fmt(roster[k][1])}</b></div><div class="meter"><div style="width:${100*roster[k][1]/9490}%"></div></div>`).join('')+`<p>${roster[i][0]} 比 ${roster[j][0]} ${diff>0?'多':'少'} ${fmt(Math.abs(diff))} 分</p>`
 }
 function join(){
- show(title('add','加入公会')+'<p>在 Dota 2 客户端打开公会查找页面，搜索以下公会全名，核对标签 [SWU.] 后按游戏内提示申请加入。</p><h3>西南大学不动的大图书馆</h3><button class="primary" id="copy">复制公会名称</button><p>是否开放申请及剩余名额以游戏内显示为准。</p>')
+ show(title('add','加入公会')+'<p>公会 ID 1180119　·　成立于 2026 年 10 月 22 日</p><p>在 Dota 2 客户端打开公会查找页面，搜索以下公会全名，核对标签 [SWU.] 后按游戏内提示申请加入。</p><h3>西南大学不动的大图书馆</h3><button class="primary" id="copy">复制公会名称</button><p>是否开放申请及剩余名额以游戏内显示为准。</p>')
  $('#copy').onclick=async function(){try{await navigator.clipboard.writeText($('article h3').textContent);this.textContent='已复制'}catch{this.textContent='请长按或选中上方名称复制'}}
 }
 $('dialog').onclick=e=>{if(e.target===$('dialog'))e.target.close()}

@@ -90,3 +90,4 @@ nav{gap:4px}.battleLink{padding:8px 13px;height:40px}
 @media(max-width:380px){.game>small:last-child{font-size:9px}}
 
 .row strong small{display:block;color:var(--muted);font-size:11px;margin-top:3px;overflow:hidden;text-overflow:ellipsis} .sub .row strong{width:36%;white-space:normal;overflow-wrap:anywhere}.identity strong{overflow-wrap:anywhere}.person h2{overflow-wrap:anywhere}
+.guildId{float:right;color:var(--gold)}.proof{font-size:12px;color:#8bdbc7}.proof:hover,.guildId:hover{text-decoration:underline}@media(max-width:365px){.period{font-size:10px}}
