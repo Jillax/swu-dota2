@@ -1,3 +1,4 @@
+const empty=new Set()
 const memory={}, pending=new Map(), failures=new Set(), attempts={}
 let mode='all'
 const validGame=m=>m && [0,7].includes(m.lobby_type) && ['match_id','player_slot','hero_id','start_time','duration','game_mode','kills','deaths','assists'].every(k=>Number.isSafeInteger(m[k])&&m[k]>=0)&&typeof m.radiant_win==='boolean'&&m.duration>0
@@ -33,7 +34,11 @@ async function sync(id,force=false){
   if(!r.ok)throw Error(r.status)
   const list=await r.json()
   const games=list.filter(validGame).slice(0,20)
-  if(!games.length)throw Error('No public matches')
+  if(!games.length){
+   if(!cached(id)){empty.add(id);failures.delete(id);return}
+   throw Error('No public matches')
+  }
+  empty.delete(id)
   memory[id]={at:Date.now(),games}
   failures.delete(id)
   try{localStorage.setItem('swu-'+id,JSON.stringify(memory[id]))}catch{}
@@ -82,13 +87,13 @@ function battlePage(){
 function drawList(){
  $('#battleList').innerHTML=roster.map((r,i)=>{
  const id=accounts[i],ms=cached(id)?.games,s=ms?.length?statsFor(ms):null
- return `<button class="battleRow ${id?'':'unbound'}" onclick="profile(${i})"><span class="identity">${avatar(r)}<strong>${r[0]}</strong></span>${s?`<span>胜率<b class="green">${s.rate}</b></span><span>KDA<b>${s.kda}</b></span><span>常用英雄<b>${heroName(s.heroes[0][0])}</b></span><span>近五场${form(ms)}</span>`:''}<small>${!id?'待绑定':pending.has(id)?'同步中…':failures.has(id)?(s?'缓存记录':'同步失败'):s?'同步于 '+dateTime(cached(id).at):'等待同步'}</small> ›</button>`
+ return `<button class="battleRow ${id?'':'unbound'}" onclick="profile(${i})"><span class="identity">${avatar(r)}<strong>${r[0]}</strong></span>${s?`<span>胜率<b class="green">${s.rate}</b></span><span>KDA<b>${s.kda}</b></span><span>常用英雄<b>${heroName(s.heroes[0][0])}</b></span><span>近五场${form(ms)}</span>`:''}<small>${!id?'待绑定':pending.has(id)?'同步中…':failures.has(id)?(s?'缓存记录':'同步失败'):s?'同步于 '+dateTime(cached(id).at):empty.has(id)?'暂无公开比赛':'等待同步'}</small> ›</button>`
  }).join('')
 }
 function profile(i){
  const id=accounts[i],r=roster[i]
  mode='all'
- show(`<div class="person">${avatar(r)}<div><small>SWU.　/　成员档案</small><h2>${r[0]}</h2></div></div>
+ show(`<div class="person">${avatar(r)}<div><small>SWU.　/　${r[2]||"成员档案"}</small><h2>${r[0]}</h2></div></div>
  <div class="tabs"><button class="selected">个人战绩</button><button onclick="contribution(${i})">公会贡献</button></div>
  ${id?`<div id="combat" data-id="${id}"></div>`:'<p>尚未确认该成员的 Dota 2 好友 ID，暂不展示战绩。</p>'}`)
  $('dialog').classList.add('wide')
@@ -108,10 +113,10 @@ function drawPlayer(id){
  const data=cached(id), all=data?.games||[], ms=all.filter(m=>mode==='all'||(mode==='turbo')===(m.game_mode===23))
  const box=$('#combat')
  const last=box.querySelector('details')?.open
- const status=pending.has(id)?'同步中…':failures.has(id)?(data?'同步失败，显示缓存':'暂无公开记录或接口不可用'):data?'同步于 '+dateTime(data.at):'正在获取'
+ const status=pending.has(id)?'同步中…':failures.has(id)?(data?'同步失败，显示缓存':'暂无公开记录或接口不可用'):data?'同步于 '+dateTime(data.at):empty.has(id)?'暂无公开比赛':'正在获取'
  box.innerHTML=`<div class="sync"><a class="link" href="https://www.opendota.com/players/${id}" target="_blank" rel="noopener">OpenDota ↗　${id}</a><small>${status}</small><button class="link" onclick="sync(${id},true)" ${pending.has(id)?'disabled':''}>刷新</button></div>
  <div class="modes">${[['all','全部'],['normal','非加速'],['turbo','加速']].map(([key,name])=>`<button class="${mode===key?'selected':''}" onclick="mode='${key}';drawPlayer(${id})">${name}</button>`).join('')}</div>`
- if(!ms.length){box.innerHTML+='<p>最近的公开比赛中没有该模式的记录。</p>';return}
+ if(!ms.length){box.innerHTML+=`<p>${data?'最近的公开比赛中没有该模式的记录。':'尚未取得可展示的比赛记录。'}</p>`;return}
  const s=statsFor(ms)
  box.innerHTML+=`<div class="combatStats"><div>近 ${s.n} 场胜率<b class="green">${s.rate}</b></div><div>胜 / 负<b>${s.w} / ${s.n-s.w}</b></div><div>KDA<b>${s.kda}</b></div><div>场均击杀 / 死亡 / 助攻<b>${s.avg}</b></div></div>
  <div class="duo"><div><h3>五维表现</h3>${radar(s.axes)}</div><div><h3>常用英雄</h3>${s.heroes.slice(0,5).map(([h,rows])=>`<div class="heroRow">${thumbnail(h)}${heroName(h)}<small>${rows.length} 场</small><b>${pct(rows.filter(won).length/rows.length)}</b></div>`).join('')}</div></div>
